@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dla Ciebie ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-500: #f43f5e;
+            --pink-400: #fb7185;
+            --rose-100: #ffe4e6;
+        }
+        * { -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: linear-gradient(160deg, #fff1f2 0%, #ffe4e6 45%, #fce7f3 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .romantic-font { font-family: 'Great Vibes', cursive; }
+
+        /* Animated gradient blobs */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.55;
+            z-index: 0;
+            pointer-events: none;
+            animation: drift 14s ease-in-out infinite alternate;
+        }
+        .blob-1 { width: 420px; height: 420px; background: #fda4af; top: -120px; left: -100px; }
+        .blob-2 { width: 380px; height: 380px; background: #fbcfe8; bottom: -140px; right: -90px; animation-delay: -5s; }
+        .blob-3 { width: 260px; height: 260px; background: #fecdd3; top: 40%; left: 60%; animation-delay: -9s; }
+        @keyframes drift {
+            from { transform: translate(0, 0) scale(1); }
+            to   { transform: translate(50px, 40px) scale(1.15); }
+        }
+
+        .screen {
+            position: fixed;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            z-index: 10;
+        }
+        .screen.active { display: flex; animation: screenIn 0.55s cubic-bezier(.22,1,.36,1) both; }
+        @keyframes screenIn {
+            from { opacity: 0; transform: translateY(24px) scale(0.97); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(18px) saturate(1.4);
+            -webkit-backdrop-filter: blur(18px) saturate(1.4);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            box-shadow: 0 24px 60px rgba(244, 63, 94, 0.18), inset 0 1px 0 rgba(255,255,255,0.9);
+            width: 100%;
+            max-width: 400px;
+            border-radius: 2rem;
+            padding: 2.25rem 1.75rem;
+            text-align: center;
+        }
+
+        .heart-bg { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+        .floating-heart { position: absolute; animation: floaty 4s infinite ease-in-out; opacity: 0.45; }
+        @keyframes floaty {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-18px) rotate(12deg); }
+        }
+
+        input, select, textarea { font-size: 16px !important; }
+
+        .field {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: rgba(255, 241, 242, 0.6);
+            border: 2px solid #ffe4e6;
+            border-radius: 1rem;
+            outline: none;
+            transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+            color: #334155;
+        }
+        .field:focus {
+            border-color: var(--pink-400);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(251, 113, 133, 0.18);
+        }
+
+        .chip {
+            display: flex; align-items: center; justify-content: center;
+            padding: 0.75rem 0.5rem;
+            background: rgba(255, 241, 242, 0.6);
+            border: 2px solid #ffe4e6;
+            border-radius: 1rem;
+            cursor: pointer;
+            font-size: 0.85rem; font-weight: 500; color: #64748b;
+            transition: all .2s ease;
+        }
+        .chip:hover { border-color: #fecdd3; transform: translateY(-1px); }
+        input[type="radio"].hidden-radio { position: absolute; opacity: 0; pointer-events: none; }
+        input[type="radio"].hidden-radio:checked + .chip,
+        label:has(input[type="radio"]:checked) .chip {
+            border-color: var(--pink-500);
+            background: #fff1f2;
+            color: var(--pink-500);
+            box-shadow: 0 6px 16px rgba(244, 63, 94, 0.18);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #fb7185 0%, #f43f5e 100%);
+            color: #fff; font-weight: 700; letter-spacing: 0.02em;
+            border-radius: 1.25rem;
+            box-shadow: 0 12px 28px rgba(244, 63, 94, 0.35);
+            transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+        }
+        .btn-primary:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 16px 34px rgba(244, 63, 94, 0.45); filter: brightness(1.05); }
+        .btn-primary:active { transform: scale(0.96); }
+        .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+        .shake { animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both; }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+
+        .pulse-heart { animation: pulseHeart 1.6s ease-in-out infinite; display: inline-block; }
+        @keyframes pulseHeart {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.18); }
+        }
+
+        .step-dot { width: 8px; height: 8px; border-radius: 9999px; background: #fecdd3; transition: all .3s ease; }
+        .step-dot.on { background: var(--pink-500); transform: scale(1.35); }
+
+        ::selection { background: #fda4af; color: #fff; }
+    </style>
+</head>
+<body>
+
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div id="heart-container" class="heart-bg"></div>
+
+    <!-- SCREEN 1: THE QUESTION -->
+    <section id="screen-1" class="screen active">
+        <div class="card">
+            <div class="text-6xl mb-5 pulse-heart">💝</div>
+            <h1 class="romantic-font text-4xl sm:text-[2.75rem] leading-tight text-rose-600 mb-8">Maja, czy wyjdziemy na randkę?</h1>
+            <div class="flex flex-col gap-3">
+                <button id="btn-yes" class="w-full py-4 btn-primary text-xl">TAK! 😍</button>
+                <button id="btn-no" class="w-full py-3 bg-white/50 text-slate-400 text-base font-medium rounded-2xl border border-rose-100 hover:bg-rose-50 hover:text-rose-500 transition-all duration-300">Nie</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCREEN 2: SUCCESS TRANSITION -->
+    <section id="screen-2" class="screen">
+        <div class="text-center px-6">
+            <div class="text-8xl mb-5 pulse-heart">❤️</div>
+            <h1 class="romantic-font text-6xl sm:text-7xl text-rose-600">Super!</h1>
+            <p class="text-rose-400 text-lg mt-4 font-light tracking-wide">Już nie mogę się doczekać… 🥰</p>
+        </div>
+    </section>
+
+    <!-- SCREEN 3: DATE PLANNER -->
+    <section id="screen-3" class="screen">
+        <div class="card max-h-[92vh] overflow-y-auto w-full" style="max-width: 420px;">
+            <div class="flex justify-center gap-2 mb-5">
+                <span class="step-dot on"></span><span class="step-dot on"></span><span class="step-dot on"></span>
+            </div>
+            <h2 class="romantic-font text-4xl text-rose-600 mb-6">Gdzie chcemy iść? ✨</h2>
+
+            <form id="date-form" class="text-left space-y-4" novalidate>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="date" class="block text-rose-500 text-xs font-semibold uppercase tracking-wider mb-1.5 ml-1">Kiedy?</label>
+                        <input type="date" id="date" required class="field">
+                    </div>
+                    <div>
+                        <label for="time" class="block text-rose-500 text-xs font-semibold uppercase tracking-wider mb-1.5 ml-1">Godzina</label>
+                        <input type="time" id="time" required class="field">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="date" class="block text-rose-500 text-xs font-semibold uppercase tracking-wider mb-1.5 ml-1">Kiedy?</label>
+                        <input type="date" id="date" required class="field">
+                    </div>
+                    <div>
+                        <label for="time" class="block text-rose-500 text-xs font-semibold uppercase tracking-wider mb-1.5 ml-1">Godzina</label>
+                        <input type="time" id="time" required class="field">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="activity" class="block text-rose-500 text-xs font-semibold uppercase tracking-wider mb-1.5 ml-1">Co robimy?</label>
+                    <select id="activity" class="field">
+                        <option value="Pizza & Film">🍕 Pizza i film</option>
+                        <option value="Spacer">🌳 Spacer w parku</option>
+                        <option value="Kino">🎬 Wyjście do kina</option>
+                        <option value="Kolacja">🕯️ Romantyczna kolacja</option>
+                        <option value="Kawiarnia">☕ Kawa i ciacho</option>
+                        <option value="Planszówki">🎲 Gry planszowe</option>
+                        <option value="Muzeum">🏛️ Wizyta w muzeum</option>
+                        <option value="Wycieczka">🚗 Wycieczka za miasto</option>
+                        <option value="Inne">✨ Coś innego</option>
+                        <option value="szybki lodzik w kiblu">🍦 Szybki lodzik w kiblu</option>
+                        <option value="numerek w twoim akademiku">🏠 Numerek w twoim akademiku</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="flowers" class="block text-rose-500 text-xs font-semibold uppercase tracking-wider mb-1.5 ml-1">Twoje ulubione kwiaty 💐</label>
+                    <input type="text" id="flowers" placeholder="np. Róże 🌹" class="field">
+                </div>
+
+                <div>
+                    <label for="message" class="block text-rose-500 text-xs font-semibold uppercase tracking-wider mb-1.5 ml-1">Wiadomość (opcjonalnie)</label>
+                    <textarea id="message" rows="2" placeholder="Napisz coś dla niego…" class="field resize-none"></textarea>
+                </div>
+
+                <button type="submit" id="btn-submit" class="w-full py-4 btn-primary text-lg mt-1">Zatwierdź randkę! ✨</button>
+                <p id="form-error" class="hidden text-rose-500 text-sm font-medium text-center -mt-2"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- SCREEN 4: SUCCESS -->
+    <section id="screen-4" class="screen">
+        <div class="card">
+            <div class="text-6xl mb-5 pulse-heart">🥰</div>
+            <h1 class="romantic-font text-4xl sm:text-5xl text-rose-600 mb-3">Mamy to! ❤️</h1>
+            <p id="success-summary" class="text-slate-500 text-base leading-relaxed">Twoja randka została zapisana w moim sercu! 🥰</p>
+            <div class="mt-7 flex justify-center gap-2 text-3xl">💌✨🌹</div>
+        </div>
+    </section>
+
+    <script>
+        // ============================================================
+        //  KONFIGURACJA WYSYŁKI E-MAILA
+        //  Wklej tu endpointy z https://formspree.io (darmowy formularz),
+        //  np. 'https://formspree.io/f/abc123de'
+        // ============================================================
+        const EMAIL_CONFIG = {
+            primary: 'https://formspree.io/f/YOUR_PRIMARY_ID',
+            secondary: 'https://formspree.io/f/YOUR_SECONDARY_ID', // Na razie nieaktywny
+            sendToSecondary: false // Zmień na true, aby wysyłać na oba maile
+        };
+
+        const screens = {
+            1: document.getElementById('screen-1'),
+            2: document.getElementById('screen-2'),
+            3: document.getElementById('screen-3'),
+            4: document.getElementById('screen-4')
+        };
+
+        const btnYes = document.getElementById('btn-yes');
+        const btnNo = document.getElementById('btn-no');
+        const form = document.getElementById('date-form');
+        const container = document.getElementById('screen-1');
+        const errorEl = document.getElementById('form-error');
+        const submitBtn = document.getElementById('btn-submit');
+
+        let noClicks = 0;
+        const maxNoClicks = 10;
+
+        function showScreen(id) {
+            Object.values(screens).forEach(s => s.classList.remove('active'));
+            screens[id].classList.add('active');
+        }
+
+        // Floating hearts background
+        function createHeart() {
+            const heart = document.createElement('div');
+            const symbols = ['❤️', '💖', '🌸', '💕', '💗', '🌹'];
+            heart.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+            heart.className = 'floating-heart';
+            heart.style.left = Math.random() * 90 + 'vw';
+            heart.style.top = '110vh';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            document.getElementById('heart-container').appendChild(heart);
+
+            heart.animate([
+                { transform: 'translateY(0) rotate(0deg)', opacity: 0.5 },
+                { transform: 'translateY(-115vh) rotate(360deg)', opacity: 0 }
+            ], { duration: 4200 + Math.random() * 2000, easing: 'linear' }).onfinish = () => heart.remove();
+        }
+        setInterval(createHeart, 450);
+
+        // Button logic — the "Nie" button keeps running away
+        btnNo.addEventListener('click', () => {
+            noClicks++;
+            container.classList.add('shake');
+            setTimeout(() => container.classList.remove('shake'), 500);
+
+            const messages = [
+                "Na pewno?", "No nie śmiem…", "Naprawdę?", "Jeszcze raz?",
+                "Nie bądź taka…", "No proszę!", "No nie!", "To ostatnia szansa!",
+                "Nie ma wyjścia! 🥺", "To już koniec! 🙈"
+            ];
+
+            if (noClicks >= maxNoClicks) {
+                btnNo.style.opacity = '0';
+                btnNo.style.transform = 'scale(0)';
+                setTimeout(() => btnNo.style.display = 'none', 500);
+            } else {
+                btnNo.innerText = messages[noClicks - 1];
+            }
+        });
+
+        btnYes.addEventListener('click', () => {
+            showScreen(2);
+            setTimeout(() => showScreen(3), 2200);
+        });
+
+        function fireConfetti() {
+            const colors = ['#fb7185', '#f43f5e', '#fbcfe8', '#ffffff'];
+            confetti({ particleCount: 120, spread: 75, origin: { y: 0.6 }, colors });
+            setTimeout(() => confetti({ particleCount: 60, angle: 60, spread: 60, origin: { x: 0, y: 0.7 }, colors }), 250);
+            setTimeout(() => confetti({ particleCount: 60, angle: 120, spread: 60, origin: { x: 1, y: 0.7 }, colors }), 400);
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            errorEl.classList.add('hidden');
+
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            if (!date || !time) {
+                errorEl.textContent = 'Wybierz datę i godzinę 💕';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            const flowers = document.getElementById('flowers').value.trim() || '—';
+            const data = {
+                name: document.getElementById('name').value.trim() || 'Maja',
+                date, time,
+                activity: document.getElementById('activity').value,
+                flowers,
+                message: document.getElementById('message').value.trim()
+            };
+
+            submitBtn.disabled = true;
+            const originalLabel = submitBtn.textContent;
+            submitBtn.textContent = 'Wysyłam… 💌';
+
+            let sent = false;
+            try {
+                const endpoints = [];
+                if (EMAIL_CONFIG.sendToSecondary) {
+                    endpoints.push(EMAIL_CONFIG.primary, EMAIL_CONFIG.secondary);
+                } else {
+                    endpoints.push(EMAIL_CONFIG.primary);
+                }
+
+                if (EMAIL_CONFIG.primary.includes('YOUR_PRIMARY_ID')) {
+                    console.warn('Proszę skonfigurować ID w EMAIL_CONFIG');
+                    sent = true;
+                } else {
+                    const promises = endpoints.map(endpoint =>
+                        fetch(endpoint, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                            body: JSON.stringify({
+                                _subject: `💌 Nowa randka — ${data.name}`,
+                                Imię: data.name,
+                                Data: data.date,
+                                Godzina: data.time,
+                                Aktywność: data.activity,
+                                Kwiaty: data.flowers,
+                                Wiadomość: data.message || '—'
+                            })
+                        }).then(res => res.ok)
+                    );
+                    const results = await Promise.all(promises);
+                    sent = results.every(r => r === true);
+                }
+            } catch (err) {
+                console.error('Send failed:', err);
+            }
+
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalLabel;
+
+            if (!sent && FORMSPREE_ENDPOINT.includes('YOUR_FORM_ID')) {
+                // Endpoint not configured yet — still show success, but tell the user how to finish setup
+                console.warn('Formspree endpoint not configured. See README / instructions.');
+            } else if (!sent) {
+                errorEl.textContent = 'Nie udało się wysłać e-maila — sprawdź połączenie i spróbuj ponownie.';
+                errorEl.classList.remove('hidden');
+                return; // stay on the form so nothing is lost
+            }
+
+            fireConfetti();
+            document.getElementById('success-summary').innerHTML =
+                `<strong>${data.name}</strong>, randka: <strong>${data.date} o ${data.time}</strong> — ${data.activity} ❤️`;
+            showScreen(4);
+        });
+    </script>
+</body>
+</html>
