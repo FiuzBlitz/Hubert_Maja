@@ -101,26 +101,6 @@
             box-shadow: 0 0 0 4px rgba(251, 113, 133, 0.18);
         }
 
-        .chip {
-            display: flex; align-items: center; justify-content: center;
-            padding: 0.75rem 0.5rem;
-            background: rgba(255, 241, 242, 0.6);
-            border: 2px solid #ffe4e6;
-            border-radius: 1rem;
-            cursor: pointer;
-            font-size: 0.85rem; font-weight: 500; color: #64748b;
-            transition: all .2s ease;
-        }
-        .chip:hover { border-color: #fecdd3; transform: translateY(-1px); }
-        input[type="radio"].hidden-radio { position: absolute; opacity: 0; pointer-events: none; }
-        input[type="radio"].hidden-radio:checked + .chip,
-        label:has(input[type="radio"]:checked) .chip {
-            border-color: var(--pink-500);
-            background: #fff1f2;
-            color: var(--pink-500);
-            box-shadow: 0 6px 16px rgba(244, 63, 94, 0.18);
-        }
-
         .btn-primary {
             background: linear-gradient(135deg, #fb7185 0%, #f43f5e 100%);
             color: #fff; font-weight: 700; letter-spacing: 0.02em;
@@ -130,7 +110,6 @@
         }
         .btn-primary:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 16px 34px rgba(244, 63, 94, 0.45); filter: brightness(1.05); }
         .btn-primary:active { transform: scale(0.96); }
-        .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 
         .shake { animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both; }
         @keyframes shake {
@@ -161,12 +140,12 @@
 
     <!-- SCREEN 1: THE QUESTION -->
     <section id="screen-1" class="screen active">
-        <div class="card">
+        <div class="card" id="card-1">
             <div class="text-6xl mb-5 pulse-heart">💝</div>
             <h1 class="romantic-font text-4xl sm:text-[2.75rem] leading-tight text-rose-600 mb-8">Maja, czy wyjdziemy na randkę?</h1>
             <div class="flex flex-col gap-3">
-                <button id="btn-yes" class="w-full py-4 btn-primary text-xl">TAK! 😍</button>
-                <button id="btn-no" class="w-full py-3 bg-white/50 text-slate-400 text-base font-medium rounded-2xl border border-rose-100 hover:bg-rose-50 hover:text-rose-500 transition-all duration-300">Nie</button>
+                <button id="btn-yes" class="w-full py-5 btn-primary text-2xl shadow-lg">TAK! 😍</button>
+                <button id="btn-no" class="w-full py-5 bg-white/50 text-slate-500 text-xl font-semibold rounded-2xl border-2 border-rose-100 hover:bg-rose-50 hover:text-rose-500 transition-all duration-300">Nie</button>
             </div>
         </div>
     </section>
@@ -188,57 +167,46 @@
             </div>
             <h2 class="romantic-font text-4xl text-rose-600 mb-6">Gdzie chcemy iść? ✨</h2>
 
-            <form id="date-form" class="text-left space-y-4" novalidate>
+            <form id="date-form" action="https://formspree.io/f/mdegqevg" method="POST" target="hidden_iframe" class="text-left space-y-4" novalidate>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label for="date" class="block text-rose-500 text-xs font-semibold uppercase tracking-wider mb-1.5 ml-1">Kiedy?</label>
-                        <input type="date" id="date" required class="field">
+                        <input type="date" name="Data" id="date" required class="field">
                     </div>
                     <div>
                         <label for="time" class="block text-rose-500 text-xs font-semibold uppercase tracking-wider mb-1.5 ml-1">Godzina</label>
-                        <input type="time" id="time" required class="field">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label for="date" class="block text-rose-500 text-xs font-semibold uppercase tracking-wider mb-1.5 ml-1">Kiedy?</label>
-                        <input type="date" id="date" required class="field">
-                    </div>
-                    <div>
-                        <label for="time" class="block text-rose-500 text-xs font-semibold uppercase tracking-wider mb-1.5 ml-1">Godzina</label>
-                        <input type="time" id="time" required class="field">
+                        <input type="time" name="Godzina" id="time" required class="field">
                     </div>
                 </div>
 
                 <div>
                     <label for="activity" class="block text-rose-500 text-xs font-semibold uppercase tracking-wider mb-1.5 ml-1">Co robimy?</label>
-                    <select id="activity" class="field">
+                    <select name="Aktywność" id="activity" class="field">
                         <option value="Pizza & Film">🍕 Pizza i film</option>
                         <option value="Spacer">🌳 Spacer w parku</option>
                         <option value="Kino">🎬 Wyjście do kina</option>
                         <option value="Kolacja">🕯️ Romantyczna kolacja</option>
                         <option value="Kawiarnia">☕ Kawa i ciacho</option>
-                        <option value="Planszówki">🎲 Gry planszowe</option>
+                        <option value="Planszówki">🎲 Gry planszówki</option>
                         <option value="Muzeum">🏛️ Wizyta w muzeum</option>
                         <option value="Wycieczka">🚗 Wycieczka za miasto</option>
+                        <option value="szybki lodzik w kublu 🍦">🍦 szybki lodzik w kublu</option>
+                        <option value="numerek w twoim akademiku 🏠">🏠 numerek w twoim akademiku</option>
                         <option value="Inne">✨ Coś innego</option>
-                        <option value="szybki lodzik w kiblu">🍦 Szybki lodzik w kiblu</option>
-                        <option value="numerek w twoim akademiku">🏠 Numerek w twoim akademiku</option>
                     </select>
                 </div>
 
                 <div>
                     <label for="flowers" class="block text-rose-500 text-xs font-semibold uppercase tracking-wider mb-1.5 ml-1">Twoje ulubione kwiaty 💐</label>
-                    <input type="text" id="flowers" placeholder="np. Róże 🌹" class="field">
+                    <input type="text" name="Kwiaty" id="flowers" placeholder="np. Róże 🌹" class="field">
                 </div>
 
                 <div>
                     <label for="message" class="block text-rose-500 text-xs font-semibold uppercase tracking-wider mb-1.5 ml-1">Wiadomość (opcjonalnie)</label>
-                    <textarea id="message" rows="2" placeholder="Napisz coś dla niego…" class="field resize-none"></textarea>
+                    <textarea name="Wiadomość" id="message" rows="2" placeholder="Napisz coś miłego..." class="field resize-none"></textarea>
                 </div>
 
-                <button type="submit" id="btn-submit" class="w-full py-4 btn-primary text-lg mt-1">Zatwierdź randkę! ✨</button>
+                <button type="submit" id="btn-submit" class="w-full py-5 btn-primary text-xl mt-1 shadow-lg">Zatwierdź randkę! ✨</button>
                 <p id="form-error" class="hidden text-rose-500 text-sm font-medium text-center -mt-2"></p>
             </form>
         </div>
@@ -254,18 +222,9 @@
         </div>
     </section>
 
-    <script>
-        // ============================================================
-        //  KONFIGURACJA WYSYŁKI E-MAILA
-        //  Wklej tu endpointy z https://formspree.io (darmowy formularz),
-        //  np. 'https://formspree.io/f/abc123de'
-        // ============================================================
-        const EMAIL_CONFIG = {
-            primary: 'https://formspree.io/f/YOUR_PRIMARY_ID',
-            secondary: 'https://formspree.io/f/YOUR_SECONDARY_ID', // Na razie nieaktywny
-            sendToSecondary: false // Zmień na true, aby wysyłać na oba maile
-        };
+    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
 
+    <script>
         const screens = {
             1: document.getElementById('screen-1'),
             2: document.getElementById('screen-2'),
@@ -276,19 +235,20 @@
         const btnYes = document.getElementById('btn-yes');
         const btnNo = document.getElementById('btn-no');
         const form = document.getElementById('date-form');
-        const container = document.getElementById('screen-1');
+        const card1 = document.getElementById('card-1');
         const errorEl = document.getElementById('form-error');
         const submitBtn = document.getElementById('btn-submit');
+        const hiddenIframe = document.getElementById('hidden_iframe');
 
         let noClicks = 0;
         const maxNoClicks = 10;
+        let capturedData = {};
 
         function showScreen(id) {
             Object.values(screens).forEach(s => s.classList.remove('active'));
             screens[id].classList.add('active');
         }
 
-        // Floating hearts background
         function createHeart() {
             const heart = document.createElement('div');
             const symbols = ['❤️', '💖', '🌸', '💕', '💗', '🌹'];
@@ -306,11 +266,10 @@
         }
         setInterval(createHeart, 450);
 
-        // Button logic — the "Nie" button keeps running away
         btnNo.addEventListener('click', () => {
             noClicks++;
-            container.classList.add('shake');
-            setTimeout(() => container.classList.remove('shake'), 500);
+            card1.classList.add('shake');
+            setTimeout(() => card1.classList.remove('shake'), 500);
 
             const messages = [
                 "Na pewno?", "No nie śmiem…", "Naprawdę?", "Jeszcze raz?",
@@ -333,13 +292,10 @@
         });
 
         function fireConfetti() {
-            const colors = ['#fb7185', '#f43f5e', '#fbcfe8', '#ffffff'];
-            confetti({ particleCount: 120, spread: 75, origin: { y: 0.6 }, colors });
-            setTimeout(() => confetti({ particleCount: 60, angle: 60, spread: 60, origin: { x: 0, y: 0.7 }, colors }), 250);
-            setTimeout(() => confetti({ particleCount: 60, angle: 120, spread: 60, origin: { x: 1, y: 0.7 }, colors }), 400);
+            confetti({ particleCount: 120, spread: 75, origin: { y: 0.6 } });
         }
 
-        form.addEventListener('submit', async (e) => {
+        form.addEventListener('submit', (e) => {
             e.preventDefault();
             errorEl.classList.add('hidden');
 
@@ -351,71 +307,28 @@
                 return;
             }
 
-            const flowers = document.getElementById('flowers').value.trim() || '—';
-            const data = {
-                name: document.getElementById('name').value.trim() || 'Maja',
-                date, time,
-                activity: document.getElementById('activity').value,
-                flowers,
-                message: document.getElementById('message').value.trim()
-            };
-
             submitBtn.disabled = true;
             const originalLabel = submitBtn.textContent;
             submitBtn.textContent = 'Wysyłam… 💌';
+            
+            capturedData = {
+                date: date,
+                time: time,
+                activity: document.getElementById('activity').value
+            };
 
-            let sent = false;
-            try {
-                const endpoints = [];
-                if (EMAIL_CONFIG.sendToSecondary) {
-                    endpoints.push(EMAIL_CONFIG.primary, EMAIL_CONFIG.secondary);
-                } else {
-                    endpoints.push(EMAIL_CONFIG.primary);
-                }
-
-                if (EMAIL_CONFIG.primary.includes('YOUR_PRIMARY_ID')) {
-                    console.warn('Proszę skonfigurować ID w EMAIL_CONFIG');
-                    sent = true;
-                } else {
-                    const promises = endpoints.map(endpoint =>
-                        fetch(endpoint, {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                            body: JSON.stringify({
-                                _subject: `💌 Nowa randka — ${data.name}`,
-                                Imię: data.name,
-                                Data: data.date,
-                                Godzina: data.time,
-                                Aktywność: data.activity,
-                                Kwiaty: data.flowers,
-                                Wiadomość: data.message || '—'
-                            })
-                        }).then(res => res.ok)
-                    );
-                    const results = await Promise.all(promises);
-                    sent = results.every(r => r === true);
-                }
-            } catch (err) {
-                console.error('Send failed:', err);
-            }
-
-            submitBtn.disabled = false;
-            submitBtn.textContent = originalLabel;
-
-            if (!sent && FORMSPREE_ENDPOINT.includes('YOUR_FORM_ID')) {
-                // Endpoint not configured yet — still show success, but tell the user how to finish setup
-                console.warn('Formspree endpoint not configured. See README / instructions.');
-            } else if (!sent) {
-                errorEl.textContent = 'Nie udało się wysłać e-maila — sprawdź połączenie i spróbuj ponownie.';
-                errorEl.classList.remove('hidden');
-                return; // stay on the form so nothing is lost
-            }
-
-            fireConfetti();
-            document.getElementById('success-summary').innerHTML =
-                `<strong>${data.name}</strong>, randka: <strong>${data.date} o ${data.time}</strong> — ${data.activity} ❤️`;
-            showScreen(4);
+            form.submit();
         });
+
+        hiddenIframe.onload = function() {
+            if (capturedData.date) {
+                fireConfetti();
+                const summary = document.getElementById('success-summary');
+                summary.innerHTML = `Randka: <strong class="text-rose-600">${capturedData.date} o ${capturedData.time}</strong> — ${capturedData.activity} ❤️`;
+                showScreen(4);
+                capturedData = {};
+            }
+        };
     </script>
 </body>
 </html>
