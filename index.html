@@ -87,10 +87,10 @@
 
         .field {
             width: 100%;
-            padding: 0.8rem 1rem;
+            padding: 0.6rem 0.75rem; /* Zmniejszony padding dla lepszej widoczności na mobile */
             background: rgba(255, 241, 242, 0.6);
             border: 2px solid #ffe4e6;
-            border-radius: 1rem;
+            border-radius: 0.75rem;
             outline: none;
             transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
             color: #334155;
@@ -166,19 +166,20 @@
             <h2 class="romantic-font text-4xl text-rose-600 mb-6">Gdzie chcemy iść? ✨</h2>
 
             <form id="date-form" action="https://formspree.io/f/mdegqevg" method="POST" target="hidden_iframe" class="text-left space-y-4" novalidate>
-                <div class="grid grid-cols-2 gap-3">
+                <!-- GRID: Na mobile (grid-cols-1) na większych ekranach (sm:grid-cols-2) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
                     <div>
-                        <label for="date" class="block text-rose-500 text-xs font-semibold uppercase tracking-wider mb-1.5 ml-1">Kiedy?</label>
+                        <label for="date" class="block text-rose-500 text-xs font-semibold uppercase tracking-wider mb-1 ml-1">Kiedy?</label>
                         <input type="date" name="Data" id="date" required class="field">
                     </div>
                     <div>
-                        <label for="time" class="block text-rose-500 text-xs font-semibold uppercase tracking-wider mb-1.5 ml-1">Godzina</label>
+                        <label for="time" class="block text-rose-500 text-xs font-semibold uppercase tracking-wider mb-1 ml-1">Godzina</label>
                         <input type="time" name="Godzina" id="time" required class="field">
                     </div>
                 </div>
 
                 <div>
-                    <label for="activity" class="block text-rose-500 text-xs font-semibold uppercase tracking-wider mb-1.5 ml-1">Co robimy?</label>
+                    <label for="activity" class="block text-rose-500 text-xs font-semibold uppercase tracking-wider mb-1 ml-1">Co robimy?</label>
                     <select name="Aktywność" id="activity" class="field">
                         <option value="Pizza & Film">🍕 Pizza i film</option>
                         <option value="Spacer">🌳 Spacer w parku</option>
@@ -195,12 +196,12 @@
                 </div>
 
                 <div>
-                    <label for="flowers" class="block text-rose-500 text-xs font-semibold uppercase tracking-wider mb-1.5 ml-1">Twoje ulubione kwiaty 💐</label>
+                    <label for="flowers" class="block text-rose-500 text-xs font-semibold uppercase tracking-wider mb-1 ml-1">Twoje ulubione kwiaty 💐</label>
                     <input type="text" name="Kwiaty" id="flowers" placeholder="np. Róże 🌹" class="field">
                 </div>
 
                 <div>
-                    <label for="message" class="block text-rose-500 text-xs font-semibold uppercase tracking-wider mb-1.5 ml-1">Wiadomość (opcjonalnie)</label>
+                    <label for="message" class="block text-rose-500 text-xs font-semibold uppercase tracking-wider mb-1 ml-1">Wiadomość (opcjonalnie)</label>
                     <textarea name="Wiadomość" id="message" rows="2" placeholder="Napisz coś miłego..." class="field resize-none"></textarea>
                 </div>
 
@@ -315,7 +316,6 @@
                 activity: document.getElementById('activity').value
             };
 
-            // BEZPIECZNIK: Jeśli onload nie zostanie wywołany w ciągu 10s, zresetuj formularz
             submissionTimeout = setTimeout(() => {
                 submitBtn.disabled = false;
                 submitBtn.textContent = 'Zatwierdź randkę! ✨';
@@ -328,7 +328,6 @@
         });
 
         hiddenIframe.onload = function() {
-            // Jeśli onload się wywołał, anulujemy timer błędu
             clearTimeout(submissionTimeout);
 
             if (capturedData.date) {
